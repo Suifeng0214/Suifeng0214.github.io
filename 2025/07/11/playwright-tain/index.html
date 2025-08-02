@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+	<meta name="google-site-verification" content="F3dxti5yc4qvg8_JxCsJpM5Lu3Mu_D2EwwQQ_27Xf1Y" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Suifeng0214">
+    
+    <meta name="author" content="Suifeng0214">
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://suifeng0214.github.io/2025/07/11/playwright-tain/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+        <meta name="description" content="最近打桌球積分賽，有球館自行開發線上登記成績與即時排名系統，我因為好奇就問了他們怎麼處理這些資料，說不定能幫忙弄上 TAIN 平台（因為比賽是全循環，所以需要登記的場次數量會蠻大），聊完以後，對方也感興趣就開始了這次的合作...">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TAIN 自動登錄賽事成績 | Playwright 瀏覽器自動化工具">
+<meta property="og:url" content="https://suifeng0214.github.io/2025/07/11/playwright-tain/">
+<meta property="og:site_name" content="Suifeng0214&#39;s Blog">
+<meta property="og:description" content="最近打桌球積分賽，有球館自行開發線上登記成績與即時排名系統，我因為好奇就問了他們怎麼處理這些資料，說不定能幫忙弄上 TAIN 平台（因為比賽是全循環，所以需要登記的場次數量會蠻大），聊完以後，對方也感興趣就開始了這次的合作...">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2025-07-11T06:49:00.000Z">
+<meta property="article:modified_time" content="2025-08-02T13:52:01.060Z">
+<meta property="article:author" content="Suifeng0214">
+<meta property="article:tag" content="Playwright">
+<meta property="article:tag" content="Side Project">
+<meta name="twitter:card" content="summary">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/128.png" sizes="128x128">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/128.png">
+    <meta name="theme-color" content="#d14f64">
+    <link rel="shortcut icon" href="/images/128.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            TAIN 自動登錄賽事成績 | Playwright 瀏覽器自動化工具 |
+        
+        Suifeng0214&#39;s Blog
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+<link rel="stylesheet" href="/fonts/fonts.css">
+
+    
+<link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+
+    <!--- Inject Part-->
+    
+    <script id="hexo-configurations">
+    let Global = window.Global || {};
+    Global.hexo_config = {"hostname":"suifeng0214.github.io","root":"/","language":"en"};
+    Global.theme_config = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":false,"lazyload":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#d14f64","secondary":null},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null}},"content_max_width":"1350px","sidebar_width":"400px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js","enable":false,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"open_graph":true,"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/ace.png","dark":"/images/flag.jpg"},"title":"Suifeng0214's Blog","subtitle":{"text":[],"hitokoto":{"enable":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":false,"links":{"github":"https://github.com/Suifeng0214","instagram":null,"zhihu":null,"twitter":null,"email":"abc123jacky@gmail.com"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null}]},"mermaid":{"enable":false,"version":"9.3.0"}},"version":"2.3.0","navbar":{"auto_hide":false,"color":{"left":"#ffffff","right":"#ffffff","transparency":80},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"About":{"path":"/about/","icon":"fa-regular fa-user"},"Archives":{"path":"/archives/","icon":"fa-regular fa-archive"},"Tags":{"path":"/tags/","icon":"fa-regular fa-tags"},"Categories":{"path":"/categories/","icon":"fa-regular fa-folder"}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"追求自由、渴望變強","links":{"Github":{"path":"https://github.com/Suifeng0214","icon":"fa-brands fa-github"},"Facebook":{"path":"https://fb.me/suifeng0214","icon":"fa-brands fa-facebook"}},"friendlinks":{"+C":{"path":"https://pluscat222.github.io/","icon":"fa-solid fa-star"},"Jinyulink":{"path":"https://jinyulink.github.io/","icon":"fa-solid fa-star"}}},"article_date_format":"auto","categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2023/8/17 03:36:00"};
+    Global.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    Global.data_config = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+
+    
+        <span class="pjax-progress-bar"></span>
+        <span class="swup-progress-icon">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+        </span>
+    
+</div>
+
+
+<main class="page-container" id="swup">
+    
+
+    
+
+    <div class="main-content-container">
+        
+
+        <div class="main-content-header">
+            <header class="navbar-container">
+    
+    <div class="navbar-content">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Suifeng0214&#39;s Blog
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-house"></i>
+                                        
+                                        HOME
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/about/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-user"></i>
+                                        
+                                        ABOUT
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/archives/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-archive"></i>
+                                        
+                                        ARCHIVES
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/tags/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-tags"></i>
+                                        
+                                        TAGS
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/categories/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-folder"></i>
+                                        
+                                        CATEGORIES
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="navbar-drawer">
+        <ul class="drawer-navbar-list">
+            
+                
+                    <li class="drawer-navbar-item flex-center">
+                        <a class="" 
+                        href="/"  >
+                             
+                                
+                                    <i class="fa-regular fa-house"></i>
+                                
+                                HOME
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item flex-center">
+                        <a class="" 
+                        href="/about/"  >
+                             
+                                
+                                    <i class="fa-regular fa-user"></i>
+                                
+                                ABOUT
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item flex-center">
+                        <a class="" 
+                        href="/archives/"  >
+                             
+                                
+                                    <i class="fa-regular fa-archive"></i>
+                                
+                                ARCHIVES
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item flex-center">
+                        <a class="" 
+                        href="/tags/"  >
+                             
+                                
+                                    <i class="fa-regular fa-tags"></i>
+                                
+                                TAGS
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item flex-center">
+                        <a class="" 
+                        href="/categories/"  >
+                             
+                                
+                                    <i class="fa-regular fa-folder"></i>
+                                
+                                CATEGORIES
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="main-content-body">
+
+            
+
+            <div class="main-content">
+
+                
+                    <div class="post-page-container">
+    <div class="article-content-container">
+
+        <div class="article-title">
+            
+                <h1 class="article-title-regular">TAIN 自動登錄賽事成績 | Playwright 瀏覽器自動化工具</h1>
+            
+            </div>
+            
+                    
+        
+        
+            <div class="article-header">
+                <div class="avatar">
+                    <img src="/images/avatar.jpg">
+                </div>
+                <div class="info">
+                    <div class="author">
+                        <span class="name">Suifeng0214</span>
+                        
+                            <span class="author-label">Lv3</span>
+                        
+                    </div>
+                    <div class="meta-info">
+                        <div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2025-07-11 14:49</span>
+        <span class="mobile">2025-07-11 14:49</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2025-08-02 21:52:01</span>
+            <span class="mobile">2025-08-02 21:52:01</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/%E6%97%A5%E5%B8%B8%E7%B4%80%E9%8C%84/">日常紀錄</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/Playwright/">Playwright</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Side-Project/">Side Project</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+</div>
+
+                    </div>
+                </div>
+            </div>
+        
+
+        <div class="article-content markdown-body">
+            <h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近打桌球積分賽，有球館自行開發線上登記成績與即時排名系統，我因為好奇就問了他們怎麼處理這些資料，說不定能幫忙弄上 TAIN 平台（因為比賽是全循環，所以需要登記的場次數量會蠻大），聊完以後，對方也感興趣就開始了這次的合作～</p>
+<p>我原本想先測試能不能在 F12 Console 就完成，因為之前有些簡單的操作可以靠 document.getElementBy… 就完成了。<br>不過這次的 DOM 是動態變化的（如簡易模式需要先 click 輸入成績後才會跳 dialog 出來），我背景知識可能不足，一時弄不出來。<br>GPT 有說可以用  <code>await waitForSelector(&#39;#gameResultTab-tab-2&#39;)</code> 的語法等待，<br>不過我想了想，這次還是希望能試試用 Playwright 完成任務，就鬼轉 Playwright 了。</p>
+<h4 id="waitForSelector-by-GPT"><a href="#waitForSelector-by-GPT" class="headerlink" title="waitForSelector by.GPT"></a>waitForSelector by.GPT</h4><div class="highlight-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">waitForSelector</span>(<span class="params">selector, timeout = <span class="number">5000</span></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> start = <span class="title class_">Date</span>.<span class="title function_">now</span>();</span><br><span class="line">  <span class="keyword">while</span> (<span class="title class_">Date</span>.<span class="title function_">now</span>() - start &lt; timeout) &#123;</span><br><span class="line">    <span class="keyword">const</span> el = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(selector);</span><br><span class="line">    <span class="keyword">if</span> (el) <span class="keyword">return</span> el;</span><br><span class="line">    <span class="keyword">await</span> <span class="keyword">new</span> <span class="title class_">Promise</span>(<span class="function"><span class="params">r</span> =&gt;</span> <span class="built_in">setTimeout</span>(r, <span class="number">100</span>));</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">`Timeout waiting for selector: <span class="subst">$&#123;selector&#125;</span>`</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+<h4 id="附上一開始寫一半的-Javascript"><a href="#附上一開始寫一半的-Javascript" class="headerlink" title="附上一開始寫一半的 Javascript"></a>附上一開始寫一半的 Javascript</h4><div class="highlight-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> matchSize = <span class="variable language_">document</span>.<span class="title function_">getElementsByClassName</span>(<span class="string">&quot;js-input-status-text small text-danger ms-3&quot;</span>)[<span class="number">0</span>].<span class="property">innerText</span>.<span class="title function_">split</span>(<span class="string">&#x27;/&#x27;</span>)[<span class="number">1</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; <span class="number">10</span>; i++)&#123;</span><br><span class="line">    <span class="variable language_">document</span>.<span class="title function_">getElementsByTagName</span>(<span class="string">&quot;button&quot;</span>)[i].<span class="title function_">click</span>(); <span class="comment">// 輸入成績</span></span><br><span class="line">    <span class="keyword">await</span> <span class="keyword">new</span> <span class="title class_">Promise</span>(<span class="function"><span class="params">r</span> =&gt;</span> <span class="built_in">setTimeout</span>(r, <span class="number">100</span>));</span><br><span class="line">    <span class="keyword">const</span> p1 = <span class="variable language_">document</span>.<span class="title function_">getElementsByClassName</span>(<span class="string">&quot;js-player-data&quot;</span>)[i*<span class="number">2</span>].<span class="property">innerText</span>;</span><br><span class="line">    <span class="keyword">const</span> p2 = <span class="variable language_">document</span>.<span class="title function_">getElementsByClassName</span>(<span class="string">&quot;js-player-data&quot;</span>)[i*<span class="number">2</span>+<span class="number">1</span>].<span class="property">innerText</span>;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">const</span> matchResult = results.<span class="title function_">find</span>(<span class="function"><span class="params">r</span> =&gt;</span> </span><br><span class="line">      (r.<span class="property">p1</span> === p1 &amp;&amp; r.<span class="property">p2</span> === p2) ||</span><br><span class="line">      (r.<span class="property">p1</span> === p2 &amp;&amp; r.<span class="property">p2</span> === p1)</span><br><span class="line">    );</span><br><span class="line">    <span class="keyword">if</span> (!matchResult) &#123;</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;找不到場次成績：&quot;</span>, i+<span class="number">1</span>);</span><br><span class="line">      <span class="keyword">continue</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&#x27;#gameResultTab-tab-2&#x27;</span>).<span class="title function_">click</span>(); <span class="comment">// 簡易模式</span></span><br><span class="line">    </span><br><span class="line">    <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&#x27;input.form-control.select-input.form-control-lg.placeholder-active.active&#x27;</span>).<span class="title function_">click</span>(); <span class="comment">// 打開下拉選單</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">const</span> options = [...<span class="variable language_">document</span>.<span class="title function_">querySelectorAll</span>(<span class="string">&#x27;.select-option-text&#x27;</span>)];</span><br><span class="line">    <span class="keyword">const</span> selected_score = options.<span class="title function_">find</span>(<span class="function"><span class="params">o</span> =&gt;</span> </span><br><span class="line">        o.<span class="property">textContent</span>.<span class="title function_">trim</span>() === matchResult.<span class="property">score</span>);</span><br><span class="line">    <span class="keyword">if</span> (selected_score) selected_score.<span class="title function_">click</span>();</span><br><span class="line">    </span><br><span class="line">    <span class="variable language_">document</span>.<span class="title function_">getElementsByClassName</span>(<span class="string">&quot;btn btn-primary shadow-0 js-quick-score-input-save ripple-surface&quot;</span>)[<span class="number">0</span>].<span class="title function_">click</span>() <span class="comment">// 儲存 </span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="Playwright-開發過程"><a href="#Playwright-開發過程" class="headerlink" title="Playwright 開發過程"></a>Playwright 開發過程</h2><p>首先，我是用 pnpm ： <code>pnpm create playwright</code><br>我選 typescript，並且因為這個專案不需要 CI，所以 Github Actions 選 false</p>
+<h3 id="最終成功運行-Source-code"><a href="#最終成功運行-Source-code" class="headerlink" title="最終成功運行 Source code"></a>最終成功運行 Source code</h3><ul>
+<li>convert.py  [by ChatGPT]  <div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> re</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">process_input</span>(<span class="params">text, output_file=<span class="string">&quot;results.json&quot;</span></span>):</span><br><span class="line">    lines = text.strip().split(<span class="string">&#x27;\n&#x27;</span>)</span><br><span class="line">    results = []</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;輸出整理後比賽結果:&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> line <span class="keyword">in</span> lines:</span><br><span class="line">        parts = re.split(<span class="string">r&#x27;\t+|\s&#123;2,&#125;&#x27;</span>, line.strip())</span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">len</span>(parts) &lt; <span class="number">3</span>:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        p1 = re.sub(<span class="string">r&#x27;^\d+\s*&#x27;</span>, <span class="string">&#x27;&#x27;</span>, parts[<span class="number">0</span>])</span><br><span class="line">        p2 = re.sub(<span class="string">r&#x27;^\d+\s*&#x27;</span>, <span class="string">&#x27;&#x27;</span>, parts[<span class="number">1</span>])</span><br><span class="line">        score = parts[<span class="number">2</span>].strip()</span><br><span class="line">        score_display = score.replace(<span class="string">&#x27;:&#x27;</span>, <span class="string">&#x27; : &#x27;</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;p1&#125;</span>\t<span class="subst">&#123;p2&#125;</span>\t<span class="subst">&#123;score_display&#125;</span>&quot;</span>)</span><br><span class="line">        results.append(&#123;<span class="string">&#x27;p1&#x27;</span>: p1, <span class="string">&#x27;p2&#x27;</span>: p2, <span class="string">&#x27;score&#x27;</span>: score_display&#125;)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n已寫入 results.json，內容如下：&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(json.dumps(results, ensure_ascii=<span class="literal">False</span>, indent=<span class="number">2</span>))</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 寫入合法 JSON</span></span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(output_file, <span class="string">&#x27;w&#x27;</span>, encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        json.dump(results, f, ensure_ascii=<span class="literal">False</span>, indent=<span class="number">2</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">read_multiline_input</span>():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;請貼上多行比賽成績，輸入空行後按 Enter 結束：&quot;</span>)</span><br><span class="line">    lines = []</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        line = <span class="built_in">input</span>()</span><br><span class="line">        <span class="keyword">if</span> line.strip() == <span class="string">&quot;&quot;</span>:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line">        lines.append(line)</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;\n&quot;</span>.join(lines)</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    user_input = read_multiline_input()</span><br><span class="line">    process_input(user_input)</span><br></pre></td></tr></table></figure></div></li>
+<li>把 <code>results.json</code> 準備好，放在跟腳本相同目錄下<div class="highlight-container" data-rel="Json"><figure class="iseeu highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">[</span></span><br><span class="line">  <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;p1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;選手一&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;p2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;選手二&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;score&quot;</span><span class="punctuation">:</span> <span class="string">&quot;2 : 0&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;p1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;選手二&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;p2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;選手三&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;score&quot;</span><span class="punctuation">:</span> <span class="string">&quot;2 : 0&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">]</span></span><br></pre></td></tr></table></figure></div></li>
+<li><code>test.setTimeout(400000);</code> 很重要，代表這個測試的最大 Timeout 時間（單位: ms），預設好像 30 秒<div class="highlight-container" data-rel="Ts"><figure class="iseeu highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> &#123; test, expect, chromium &#125; <span class="keyword">from</span> <span class="string">&#x27;@playwright/test&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> fs <span class="keyword">from</span> <span class="string">&#x27;fs&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> path <span class="keyword">from</span> <span class="string">&#x27;path&#x27;</span>;</span><br><span class="line"></span><br><span class="line">test.<span class="built_in">setTimeout</span>(<span class="number">400000</span>); <span class="comment">// 重要</span></span><br><span class="line"><span class="comment">// 讀入外部 JSON</span></span><br><span class="line"><span class="keyword">const</span> results = <span class="title class_">JSON</span>.<span class="title function_">parse</span>(</span><br><span class="line">  fs.<span class="title function_">readFileSync</span>(path.<span class="title function_">resolve</span>(__dirname, <span class="string">&#x27;results.json&#x27;</span>), <span class="string">&#x27;utf-8&#x27;</span>)</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">reverseScore</span>(<span class="params">score: <span class="built_in">string</span></span>): <span class="built_in">string</span> &#123;</span><br><span class="line">  <span class="keyword">const</span> [a, b] = score.<span class="title function_">split</span>(<span class="regexp">/\s*:\s*/</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="string">`<span class="subst">$&#123;b&#125;</span> : <span class="subst">$&#123;a&#125;</span>`</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">findResult</span>(<span class="params">p1: <span class="built_in">string</span>, p2: <span class="built_in">string</span></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> record = results.<span class="title function_">find</span>(<span class="function"><span class="params">r</span> =&gt;</span></span><br><span class="line">    (r.<span class="property">p1</span> === p1 &amp;&amp; r.<span class="property">p2</span> === p2) ||</span><br><span class="line">    (r.<span class="property">p1</span> === p2 &amp;&amp; r.<span class="property">p2</span> === p1)</span><br><span class="line">  );</span><br><span class="line">  <span class="keyword">if</span> (!record) <span class="keyword">return</span> <span class="literal">undefined</span>;      <span class="comment">// 沒對應資料</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">const</span> score =</span><br><span class="line">    record.<span class="property">p1</span> === p1 ?               <span class="comment">// 順序相同 → 直接用</span></span><br><span class="line">      record.<span class="property">score</span> :</span><br><span class="line">      <span class="title function_">reverseScore</span>(record.<span class="property">score</span>);     <span class="comment">// 順序相反 → 反轉比分</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> &#123; p1, p2, score &#125;;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">test</span>(<span class="string">&#x27;批次自動輸入比分&#x27;</span>, <span class="keyword">async</span> (&#123; page &#125;) =&gt; &#123;</span><br><span class="line">	<span class="keyword">await</span> page.<span class="title function_">goto</span>(<span class="string">&#x27;https://tain.tw/co-editor/e9bd45d8-20e3-4745-95c0-8e8580671b70/match/0&#x27;</span>);</span><br><span class="line">	</span><br><span class="line">	<span class="keyword">await</span> page.<span class="title function_">route</span>(<span class="string">&#x27;**/*adsbygoogle*&#x27;</span>, <span class="function"><span class="params">route</span> =&gt;</span> route.<span class="title function_">abort</span>());</span><br><span class="line">	<span class="keyword">await</span> page.<span class="title function_">route</span>(<span class="string">&#x27;**/pagead/js/adsbygoogle.js*&#x27;</span>, <span class="function"><span class="params">route</span> =&gt;</span> route.<span class="title function_">abort</span>());</span><br><span class="line">	<span class="keyword">await</span> page.<span class="title function_">route</span>(<span class="string">&#x27;https://*.googlesyndication.com/**&#x27;</span>, <span class="function"><span class="params">route</span> =&gt;</span> route.<span class="title function_">abort</span>());</span><br><span class="line">	<span class="keyword">await</span> page.<span class="title function_">addStyleTag</span>(&#123;</span><br><span class="line">	  <span class="attr">content</span>: <span class="string">`</span></span><br><span class="line"><span class="string">		*,*::before,*::after &#123;</span></span><br><span class="line"><span class="string">		  transition: none !important;</span></span><br><span class="line"><span class="string">		  animation: none !important;</span></span><br><span class="line"><span class="string">		&#125;</span></span><br><span class="line"><span class="string">		html &#123; scroll-behavior: auto !important; &#125;</span></span><br><span class="line"><span class="string">	  `</span>,</span><br><span class="line">	&#125;);</span><br><span class="line"></span><br><span class="line">  <span class="keyword">const</span> matches = page.<span class="title function_">locator</span>(<span class="string">&#x27;.col-12.col-lg-6&#x27;</span>);</span><br><span class="line">  <span class="keyword">const</span> matchCount = <span class="keyword">await</span> matches.<span class="title function_">count</span>();</span><br><span class="line">  <span class="keyword">const</span> buttons = page.<span class="title function_">locator</span>(<span class="string">&#x27;button&#x27;</span>);</span><br><span class="line">  </span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;總共 &#x27;</span>, matchCount, <span class="string">&#x27; 場次&#x27;</span>);</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; matchCount; i++) &#123;</span><br><span class="line">	<span class="keyword">const</span> modal = page.<span class="title function_">locator</span>(<span class="string">&#x27;#scoreInputModal&#x27;</span>);</span><br><span class="line">	<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;第 &#x27;</span>,i+<span class="number">1</span>, <span class="string">&#x27; 場次&#x27;</span>);</span><br><span class="line">	</span><br><span class="line">	<span class="keyword">if</span> (<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;button&#x27;</span>, &#123;<span class="attr">name</span>:<span class="string">&#x27;Close&#x27;</span>&#125;).<span class="title function_">isVisible</span>())</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;button&#x27;</span>, &#123;<span class="attr">name</span>:<span class="string">&#x27;Close&#x27;</span>&#125;).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">	</span><br><span class="line">	<span class="keyword">const</span> players = matches.<span class="title function_">locator</span>(<span class="string">&#x27;.js-player-data&#x27;</span>);  </span><br><span class="line">	<span class="keyword">const</span> p1 = (<span class="keyword">await</span> players.<span class="title function_">nth</span>(<span class="number">2</span>*i).<span class="title function_">innerText</span>()).<span class="title function_">trim</span>();</span><br><span class="line">	<span class="keyword">const</span> p2 = (<span class="keyword">await</span> players.<span class="title function_">nth</span>(<span class="number">2</span>*i+<span class="number">1</span>).<span class="title function_">innerText</span>()).<span class="title function_">trim</span>();</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;p1:&#x27;</span>, p1, <span class="string">&#x27;p2:&#x27;</span>, p2);</span><br><span class="line">    <span class="keyword">const</span> matchResult = <span class="title function_">findResult</span>(p1, p2);</span><br><span class="line">	<span class="keyword">await</span> buttons.<span class="title function_">nth</span>(i).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">	</span><br><span class="line">	<span class="keyword">await</span> modal.<span class="title function_">waitFor</span>(&#123; <span class="attr">state</span>: <span class="string">&#x27;visible&#x27;</span>, <span class="attr">timeout</span>: <span class="number">5000</span> &#125;);</span><br><span class="line">    <span class="keyword">if</span> (!matchResult) &#123;</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;tab&#x27;</span>, &#123; <span class="attr">name</span>: <span class="string">&#x27;標準&#x27;</span> &#125;).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">		<span class="keyword">const</span> tab = modal.<span class="title function_">getByLabel</span>(<span class="string">&#x27;標準&#x27;</span>);</span><br><span class="line">		<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;停賽&#x27;</span>);</span><br><span class="line">		<span class="keyword">if</span> (<span class="keyword">await</span> tab.<span class="title function_">getByText</span>(<span class="string">&#x27;VS&#x27;</span>).<span class="title function_">isVisible</span>()) &#123;</span><br><span class="line">			<span class="keyword">const</span> status = <span class="keyword">await</span> tab.<span class="title function_">getByText</span>(<span class="string">&#x27;VS&#x27;</span>);</span><br><span class="line">			<span class="keyword">if</span> (<span class="keyword">await</span> status.<span class="title function_">isVisible</span>()) </span><br><span class="line">				<span class="keyword">await</span> status.<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">		&#125; <span class="keyword">else</span> <span class="keyword">if</span> (<span class="keyword">await</span> tab.<span class="title function_">getByText</span>(<span class="string">&#x27;停賽&#x27;</span>).<span class="title function_">isVisible</span>()) &#123;</span><br><span class="line">			<span class="keyword">continue</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		</span><br><span class="line">		<span class="keyword">if</span> (<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;button&#x27;</span>, &#123; <span class="attr">name</span>: <span class="string">&#x27;儲存&#x27;</span> &#125;).<span class="title function_">isEnabled</span>())</span><br><span class="line">			<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;button&#x27;</span>, &#123; <span class="attr">name</span>: <span class="string">&#x27;儲存&#x27;</span> &#125;).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">		<span class="keyword">continue</span>;</span><br><span class="line">    &#125;</span><br><span class="line">	<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;result: &#x27;</span>, matchResult.<span class="property">score</span>);</span><br><span class="line">    <span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;tab&#x27;</span>, &#123; <span class="attr">name</span>: <span class="string">&#x27;簡易&#x27;</span> &#125;).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">	<span class="keyword">if</span> (<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;listbox&#x27;</span>).<span class="title function_">first</span>().<span class="title function_">isVisible</span>())</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;listbox&#x27;</span>).<span class="title function_">first</span>().<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">	<span class="keyword">if</span> (<span class="keyword">await</span> page.<span class="title function_">getByRole</span>(<span class="string">&#x27;option&#x27;</span>, &#123; name : matchResult.<span class="property">score</span> &#125;).<span class="title function_">isVisible</span>())</span><br><span class="line">		<span class="keyword">await</span> page.<span class="title function_">getByRole</span>(<span class="string">&#x27;option&#x27;</span>, &#123; name : matchResult.<span class="property">score</span> &#125; ).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">	<span class="keyword">try</span> &#123;</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;button&#x27;</span>, &#123; <span class="attr">name</span>: <span class="string">&#x27;儲存&#x27;</span> &#125;).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">waitFor</span>(&#123; <span class="attr">state</span>: <span class="string">&#x27;hidden&#x27;</span>, <span class="attr">timeout</span>: <span class="number">2000</span> &#125;);</span><br><span class="line">	&#125; <span class="keyword">catch</span> (error)&#123;</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">getByRole</span>(<span class="string">&#x27;button&#x27;</span>, &#123; <span class="attr">name</span>: <span class="string">&#x27;儲存&#x27;</span> &#125;).<span class="title function_">click</span>(&#123; <span class="attr">force</span>: <span class="literal">true</span> &#125;);</span><br><span class="line">		<span class="keyword">await</span> modal.<span class="title function_">waitFor</span>(&#123; <span class="attr">state</span>: <span class="string">&#x27;hidden&#x27;</span>, <span class="attr">timeout</span>: <span class="number">2500</span> &#125;);</span><br><span class="line">	&#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;);</span><br><span class="line"></span><br></pre></td></tr></table></figure></div></li>
+</ul>
+<h3 id="執行過程"><a href="#執行過程" class="headerlink" title="執行過程"></a>執行過程</h3><ol>
+<li><code>pnpm create playwright （一直 Enter 選預設）</code></li>
+<li>再來把 .test.ts 腳本與 <code>results.json</code> 放至 \tests\ 目錄底下</li>
+<li><code>pnpm exec playwright test --project chromium --ui</code> 對 <strong>批次自動輸入比分</strong> 按 Run</li>
+</ol>
+<ul>
+<li>如果 403 Error 代表主辦人未開放共同輸入比分</li>
+<li>如果 --ui 順利執行，可以嘗試不用 --ui ，直接跑 <code>pnpm exec playwright test</code> 看 Console</li>
+<li>最好指定一種瀏覽器，不然預設會執行三種。<br>加上 <code>--project chromium</code> 或 編輯 <code>playwright.config.ts</code> 設定檔內的  projects: []</li>
+</ul>
+<h3 id="透過這個-Project-學習到的知識"><a href="#透過這個-Project-學習到的知識" class="headerlink" title="透過這個 Project 學習到的知識"></a>透過這個 Project 學習到的知識</h3><h4 id="自訂下拉選單"><a href="#自訂下拉選單" class="headerlink" title="自訂下拉選單"></a>自訂下拉選單</h4><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;input class=&quot;form-control select-input form-control-lg placeholder-active active focused&quot; type=&quot;text&quot; role=&quot;listbox&quot; aria-multiselectable=&quot;false&quot; aria-disabled=&quot;false&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot; readonly=&quot;&quot;&gt;</span><br></pre></td></tr></table></figure></div>
+<p>這個 <code>&lt;input&gt;</code> 不是傳統 <code>&lt;select&gt;</code> 元素，而是屬於<strong>自訂下拉選單（custom dropdown）</strong>的一部分，通常用 JavaScript 和 ARIA 屬性模擬 <code>&lt;select&gt;</code> 功能。</p>
+<ul>
+<li>class 有 select-input、active、focused 等，通常是第三方 UI framework 的自訂下拉元件。</li>
+</ul>
+<h4 id="Javascript-賦值-let-VS-var"><a href="#Javascript-賦值-let-VS-var" class="headerlink" title="Javascript 賦值 let VS var"></a>Javascript 賦值 let VS var</h4><h4 id="querySelector"><a href="#querySelector" class="headerlink" title="querySelector"></a>querySelector</h4><ul>
+<li>document.querySelectorAll 是瀏覽器中用來選取符合 CSS 選擇器條件的 所有 元素，回傳的是一個 NodeList（類陣列物件）。</li>
+</ul>
+<h4 id="展開運算子"><a href="#展開運算子" class="headerlink" title="展開運算子"></a>展開運算子</h4><ul>
+<li>… 是 JavaScript 的展開運算子（spread operator），用來把一個「可迭代物件」展開成一個「陣列元素」。<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">const nodeList = document.querySelectorAll(&#x27;div&#x27;);  // NodeList</span><br><span class="line">const arr = [...nodeList];</span><br></pre></td></tr></table></figure></div></li>
+</ul>
+
+        </div>
+
+        
+
+        
+            <ul class="post-tags-box">
+                
+                    <li class="tag-item">
+                        <a href="/tags/Playwright/">#Playwright</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Side-Project/">#Side Project</a>&nbsp;
+                    </li>
+                
+            </ul>
+        
+
+        
+
+        
+            <div class="article-nav">
+                
+                    <div class="article-prev">
+                        <a class="prev"
+                        rel="prev"
+                        href="/2025/07/11/playwright-note/"
+                        >
+                            <span class="left arrow-icon flex-center">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </span>
+                            <span class="title flex-center">
+                                <span class="post-nav-title-item">【筆記】Playwright 瀏覽器自動化工具</span>
+                                <span class="post-nav-item">Prev posts</span>
+                            </span>
+                        </a>
+                    </div>
+                
+                
+                    <div class="article-next">
+                        <a class="next"
+                        rel="next"
+                        href="/2025/05/30/docker-image-optimization/"
+                        >
+                            <span class="title flex-center">
+                                <span class="post-nav-title-item">Docker image 大小優化筆記</span>
+                                <span class="post-nav-item">Next posts</span>
+                            </span>
+                            <span class="right arrow-icon flex-center">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </span>
+                        </a>
+                    </div>
+                
+            </div>
+        
+
+
+        
+    </div>
+
+    
+        <div class="toc-content-container">
+            <div class="post-toc-wrap">
+    <div class="post-toc">
+        <div class="toc-title">On this page</div>
+        <div class="page-title">TAIN 自動登錄賽事成績 | Playwright 瀏覽器自動化工具</div>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Playwright-%E9%96%8B%E7%99%BC%E9%81%8E%E7%A8%8B"><span class="nav-text">Playwright 開發過程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E7%B5%82%E6%88%90%E5%8A%9F%E9%81%8B%E8%A1%8C-Source-code"><span class="nav-text">最終成功運行 Source code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E9%81%8E%E7%A8%8B"><span class="nav-text">執行過程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%8F%E9%81%8E%E9%80%99%E5%80%8B-Project-%E5%AD%B8%E7%BF%92%E5%88%B0%E7%9A%84%E7%9F%A5%E8%AD%98"><span class="nav-text">透過這個 Project 學習到的知識</span></a></li></ol></li></ol>
+
+    </div>
+</div>
+        </div>
+    
+</div>
+
+
+
+                
+
+            </div>
+            
+            
+
+        </div>
+
+        <div class="main-content-footer">
+            <footer class="footer">
+    <div class="info-container">	
+		
+            <div class="website-count info-item">
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        	
+        <div class="copyright-info">
+            &copy;
+            
+              <span>2023</span>
+              -
+            
+            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Suifeng0214</a>
+        </div>		
+		
+        
+		
+		
+        <div class="theme-info info-item">
+            <!--<span class="powered-by-container">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" href="https://hexo.io">Hexo</a></span>
+                <br>-->
+            <span class="theme-version-container">THEME&nbsp;<a class="theme-version" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.3.0</a></span>
+        </div>
+		
+        
+        
+		
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+        </div>
+    </div>
+
+    
+        <div class="post-tools">
+            <div class="post-tools-container">
+    <ul class="article-tools-list">
+        <!-- TOC aside toggle -->
+        
+            <li class="right-bottom-tools page-aside-toggle">
+                <i class="fa-regular fa-outdent"></i>
+            </li>
+        
+
+        <!-- go comment -->
+        
+    </ul>
+</div>
+
+        </div>
+    
+
+    <div class="right-side-tools-container">
+        <div class="side-tools-container">
+    <ul class="hidden-tools-list">
+        <li class="right-bottom-tools tool-font-adjust-plus flex-center">
+            <i class="fa-regular fa-magnifying-glass-plus"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-font-adjust-minus flex-center">
+            <i class="fa-regular fa-magnifying-glass-minus"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-expand-width flex-center">
+            <i class="fa-regular fa-expand"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-dark-light-toggle flex-center">
+            <i class="fa-regular fa-moon"></i>
+        </li>
+
+        <!-- rss -->
+        
+
+        
+
+        <li class="right-bottom-tools tool-scroll-to-bottom flex-center">
+            <i class="fa-regular fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="visible-tools-list">
+        <li class="right-bottom-tools toggle-tools-list flex-center">
+            <i class="fa-regular fa-cog fa-spin"></i>
+        </li>
+        
+            <li class="right-bottom-tools tool-scroll-to-top flex-center">
+                <i class="arrow-up fas fa-arrow-up"></i>
+                <span class="percent"></span>
+            </li>
+        
+        
+    </ul>
+</div>
+
+    </div>
+
+    <div class="image-viewer-container">
+    <img src="">
+</div>
+
+
+    
+
+
+</main>
+
+
+<script src="/js/libs/Swup.min.js"></script>
+
+<script src="/js/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/libs/SwupScrollPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+        ],
+        containers: ["#swup"],
+    });
+
+    swup.on("pageView", () => {
+        Global.refresh();
+    });
+
+    // if (document.readyState === "complete") {
+    //
+    // } else {
+    //     document.addEventListener("DOMContentLoaded", () => init());
+    // }
+</script>
+
+
+
+
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/layouts/navbarShrink.js"></script>
+
+<script src="/js/tools/scrollTopBottom.js"></script>
+
+<script src="/js/tools/lightDarkSwitch.js"></script>
+
+<script src="/js/layouts/categoryList.js"></script>
+
+
+
+
+
+    
+<script src="/js/tools/codeBlock.js"></script>
+
+
+
+
+    
+<script src="/js/layouts/lazyload.js"></script>
+
+
+
+
+    
+<script src="/js/tools/runtime.js"></script>
+
+    
+<script src="/js/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+  
+<script src="/js/libs/Typed.min.js"></script>
+
+  
+<script src="/js/plugins/typed.js"></script>
+
+
+
+
+
+
+
+<div class="post-scripts" data-swup-reload-script>
+    
+        
+<script src="/js/tools/tocToggle.js"></script>
+
+<script src="/js/layouts/toc.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+<script src="/js/plugins/tabs.js"></script>
+
+    
+</div>
+
+
+</body>
+</html>
